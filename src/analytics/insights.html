@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insights - Aura Finance</title>
+    <link rel="stylesheet" href="../assets/css/globals.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="sidebar-container"></div>
+    <div class="main-content">
+        <div id="topbar-container"></div>
+        <div class="page-container animate-fade-in">
+            <div style="margin-bottom: 32px;">
+                <h1 style="font-size: 28px; font-weight: 700; margin-bottom: 4px;">Financial Insights</h1>
+                <p style="color: var(--text-secondary);">Smart recommendations to improve your financial health</p>
+            </div>
+            <div class="glass-panel" style="padding: 28px; margin-bottom: 24px;">
+                <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
+                    <div style="flex: 1;">
+                        <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 8px;">Your Financial Health Score</h2>
+                        <p style="color: var(--text-secondary); margin-bottom: 16px;">Based on your spending habits, savings rate, and budget adherence</p>
+                    </div>
+                    <div style="text-align: center; min-width: 140px;">
+                        <div style="font-size: 64px; font-weight: 800; background: linear-gradient(135deg, var(--success), var(--analytics)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">82</div>
+                        <div style="color: var(--success); font-weight: 600;">Excellent</div>
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 24px;">
+                    <div style="background: var(--bg-input); border-radius: var(--radius-md); padding: 16px;">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+                            <span class="material-symbols-outlined" style="color: var(--success);">check_circle</span>
+                            <span style="font-weight: 600;">Budget Adherence</span>
+                        </div>
+                        <div style="color: var(--text-secondary); font-size: 14px;">You're staying within 85% of your budgets</div>
+                    </div>
+                    <div style="background: var(--bg-input); border-radius: var(--radius-md); padding: 16px;">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+                            <span class="material-symbols-outlined" style="color: var(--success);">trending_up</span>
+                            <span style="font-weight: 600;">Savings Rate</span>
+                        </div>
+                        <div style="color: var(--text-secondary); font-size: 14px;">32% of income goes to savings</div>
+                    </div>
+                    <div style="background: var(--bg-input); border-radius: var(--radius-md); padding: 16px;">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+                            <span class="material-symbols-outlined" style="color: var(--warning);">warning</span>
+                            <span style="font-weight: 600;">Emergency Fund</span>
+                        </div>
+                        <div style="color: var(--text-secondary); font-size: 14px;">65% funded - keep going!</div>
+                    </div>
+                </div>
+            </div>
+            <div style="display: grid; gap: 20px;">
+                <div class="glass-panel" style="padding: 24px;">
+                    <div style="display: flex; gap: 16px; align-items: flex-start;">
+                        <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: var(--success-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <span class="material-symbols-outlined" style="color: var(--success);">lightbulb</span>
+                        </div>
+                        <div style="flex: 1;">
+                            <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 4px;">Great job on dining expenses!</h3>
+                            <p style="color: var(--text-secondary); font-size: 14px;">You've reduced dining out by 12% this month, saving $145. Keep up the habit!</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-panel" style="padding: 24px;">
+                    <div style="display: flex; gap: 16px; align-items: flex-start;">
+                        <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: var(--warning-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <span class="material-symbols-outlined" style="color: var(--warning);">info</span>
+                        </div>
+                        <div style="flex: 1;">
+                            <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 4px;">Consider increasing emergency fund</h3>
+                            <p style="color: var(--text-secondary); font-size: 14px;">You're 65% to your emergency fund goal. Adding an extra $200/month would get you there 2 months early.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-panel" style="padding: 24px;">
+                    <div style="display: flex; gap: 16px; align-items: flex-start;">
+                        <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: var(--analytics-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <span class="material-symbols-outlined" style="color: var(--analytics);">insights</span>
+                        </div>
+                        <div style="flex: 1;">
+                            <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 4px;">Subscription audit opportunity</h3>
+                            <p style="color: var(--text-secondary); font-size: 14px;">You have 5 active subscriptions totaling $120/month. Reviewing them could save you money.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="mobile-nav-container"></div>
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/app.js"></script>
+</body>
+</html>

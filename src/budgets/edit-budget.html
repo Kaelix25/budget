@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Budget - Aura Finance</title>
+    <link rel="stylesheet" href="../assets/css/globals.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="sidebar-container"></div>
+    <div class="main-content">
+        <div id="topbar-container"></div>
+        <div class="page-container animate-fade-in">
+            <div style="margin-bottom: 24px;">
+                <a href="budgets.html" class="btn-ghost" style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+                    <span class="material-symbols-outlined" style="font-size: 20px;">arrow_back</span>
+                    <span>Back to Budgets</span>
+                </a>
+                <h1 style="font-size: 28px; font-weight: 700; margin-bottom: 4px;">Edit Budget</h1>
+                <p style="color: var(--text-secondary);">Update your spending limits</p>
+            </div>
+            <div class="glass-panel" style="padding: 32px; max-width: 600px;">
+                <form id="editBudgetForm" style="display: flex; flex-direction: column; gap: 24px;">
+                    <div>
+                        <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px;">Category</label>
+                        <select class="input-field" id="budgetCategory" required>
+                            <option value="">Select a category</option>
+                            <option value="Food">Food</option>
+                            <option value="Transportation">Transportation</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Education">Education</option>
+                            <option value="Savings">Savings</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px;">Monthly Limit ($)</label>
+                        <input type="number" class="input-field" id="budgetLimit" placeholder="0.00" min="0" step="0.01" required>
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px;">Budget Color</label>
+                        <div style="display: flex; gap: 12px;">
+                            <label style="cursor: pointer;">
+                                <input type="radio" name="budgetColor" value="#3B82F6" checked style="display: none;">
+                                <div style="width: 40px; height: 40px; border-radius: 50%; background: #3B82F6; border: 3px solid transparent;"></div>
+                            </label>
+                            <label style="cursor: pointer;">
+                                <input type="radio" name="budgetColor" value="#22C55E" style="display: none;">
+                                <div style="width: 40px; height: 40px; border-radius: 50%; background: #22C55E; border: 3px solid transparent;"></div>
+                            </label>
+                            <label style="cursor: pointer;">
+                                <input type="radio" name="budgetColor" value="#F59E0B" style="display: none;">
+                                <div style="width: 40px; height: 40px; border-radius: 50%; background: #F59E0B; border: 3px solid transparent;"></div>
+                            </label>
+                            <label style="cursor: pointer;">
+                                <input type="radio" name="budgetColor" value="#8B5CF6" style="display: none;">
+                                <div style="width: 40px; height: 40px; border-radius: 50%; background: #8B5CF6; border: 3px solid transparent;"></div>
+                            </label>
+                            <label style="cursor: pointer;">
+                                <input type="radio" name="budgetColor" value="#EC4899" style="display: none;">
+                                <div style="width: 40px; height: 40px; border-radius: 50%; background: #EC4899; border: 3px solid transparent;"></div>
+                            </label>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 12px; margin-top: 8px;">
+                        <button type="button" class="btn-secondary" style="flex: 1;" onclick="window.location.href='budgets.html'">Cancel</button>
+                        <button type="submit" class="btn-primary" style="flex: 1;">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div id="mobile-nav-container"></div>
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/budget.js"></script>
+</body>
+</html>

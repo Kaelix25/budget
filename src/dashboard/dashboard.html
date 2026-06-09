@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Dr. Ian Finance Tracker</title>
+    <link rel="stylesheet" href="../assets/css/globals.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="sidebar-container"></div>
+    <div class="main-content">
+        <div id="topbar-container"></div>
+        <div class="page-container animate-fade-in">
+            <div class="stats-grid">
+                <div class="glass-panel stat-card">
+                    <div class="stat-card-content">
+                        <div class="stat-label">Current Balance</div>
+                        <div class="stat-value" id="balanceValue">₱0.00</div>
+                        <div class="stat-change positive">
+                            <span class="material-symbols-outlined" style="font-size: 16px;">trending_up</span>
+                            <span>-- this month</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-panel stat-card">
+                    <div class="stat-card-content">
+                        <div class="stat-label">Monthly Income</div>
+                        <div class="stat-value" style="color: var(--success);" id="incomeValue">₱0.00</div>
+                        <div class="stat-change positive">
+                            <span class="material-symbols-outlined" style="font-size: 16px;">trending_up</span>
+                            <span>--</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-panel stat-card">
+                    <div class="stat-card-content">
+                        <div class="stat-label">Monthly Expenses</div>
+                        <div class="stat-value" style="color: var(--error);" id="expenseValue">₱0.00</div>
+                        <div class="stat-change negative">
+                            <span class="material-symbols-outlined" style="font-size: 16px;">trending_down</span>
+                            <span>--</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-panel stat-card">
+                    <div class="stat-card-content">
+                        <div class="stat-label">Remaining Budget</div>
+                        <div class="stat-value" style="color: var(--analytics);" id="budgetValue">₱0.00</div>
+                        <div class="stat-change positive">
+                            <span class="material-symbols-outlined" style="font-size: 16px;">trending_up</span>
+                            <span>-- left</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="widgets-grid">
+                <div style="display: flex; flex-direction: column; gap: 24px;">
+                    <div class="glass-panel widget">
+                        <div class="widget-header">
+                            <h3 class="widget-title">Income vs Expenses</h3>
+                            <div style="display: flex; gap: 8px; background: var(--bg-input); padding: 4px; border-radius: var(--radius-md);">
+                                <button class="btn-ghost" style="padding: 6px 12px; font-size: 13px; background: var(--bg-secondary); color: var(--text-primary);">6M</button>
+                                <button class="btn-ghost" style="padding: 6px 12px; font-size: 13px;">1Y</button>
+                                <button class="btn-ghost" style="padding: 6px 12px; font-size: 13px;">ALL</button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="incomeExpenseChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="glass-panel widget">
+                        <div class="widget-header">
+                            <h3 class="widget-title">Recent Transactions</h3>
+                            <a href="../transactions/transactions.html" class="btn-ghost" style="font-size: 13px;">View All</a>
+                        </div>
+                        <div class="transaction-list" id="recentTransactions">
+                            <!-- Transactions will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 24px;">
+                    <div class="glass-panel widget">
+                        <div class="widget-header">
+                            <h3 class="widget-title">Quick Actions</h3>
+                        </div>
+                        <div class="quick-actions">
+                            <a href="../transactions/add-transaction.html" class="quick-action-btn">
+                                <span class="material-symbols-outlined">add_card</span>
+                                <span>Add Expense</span>
+                            </a>
+                            <a href="../transactions/add-transaction.html" class="quick-action-btn">
+                                <span class="material-symbols-outlined">payments</span>
+                                <span>Add Income</span>
+                            </a>
+                            <a href="../budgets/create-budget.html" class="quick-action-btn">
+                                <span class="material-symbols-outlined">account_balance_wallet</span>
+                                <span>Create Budget</span>
+                            </a>
+                            <a href="../goals/goals.html" class="quick-action-btn">
+                                <span class="material-symbols-outlined">savings</span>
+                                <span>Create Goal</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="glass-panel widget">
+                        <div class="widget-header">
+                            <h3 class="widget-title">Financial Health</h3>
+                        </div>
+                        <div class="health-score">
+                            <div class="health-score-value">82</div>
+                            <div class="health-score-label">Excellent</div>
+                        </div>
+                        <div class="health-indicators">
+                            <div class="health-indicator">
+                                <div class="health-indicator-icon good">
+                                    <span class="material-symbols-outlined" style="font-size: 20px;">check_circle</span>
+                                </div>
+                                <div class="health-indicator-content">
+                                    <div class="health-indicator-title">Budget Adherence</div>
+                                    <div class="health-indicator-desc">You're staying within budget</div>
+                                </div>
+                            </div>
+                            <div class="health-indicator">
+                                <div class="health-indicator-icon good">
+                                    <span class="material-symbols-outlined" style="font-size: 20px;">trending_up</span>
+                                </div>
+                                <div class="health-indicator-content">
+                                    <div class="health-indicator-title">Savings Rate</div>
+                                    <div class="health-indicator-desc">32% of income saved</div>
+                                </div>
+                            </div>
+                            <div class="health-indicator">
+                                <div class="health-indicator-icon warning">
+                                    <span class="material-symbols-outlined" style="font-size: 20px;">warning</span>
+                                </div>
+                                <div class="health-indicator-content">
+                                    <div class="health-indicator-title">Emergency Fund</div>
+                                    <div class="health-indicator-desc">65% funded</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-panel widget">
+                        <div class="widget-header">
+                            <h3 class="widget-title">Budget Progress</h3>
+                        </div>
+                        <div class="progress-ring">
+                            <svg width="140" height="140" viewBox="0 0 140 140">
+                                <circle class="progress-ring-bg" cx="70" cy="70" r="60" stroke-width="10" fill="none"></circle>
+                                <circle class="progress-ring-fill" cx="70" cy="70" r="60" stroke-width="10" fill="none" stroke-dasharray="377" stroke-dashoffset="128"></circle>
+                            </svg>
+                            <div class="progress-text">
+                                <div class="progress-text-value">66%</div>
+                                <div class="progress-text-label">Remaining</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="fab" id="quickAddFab">
+        <span class="material-symbols-outlined" style="font-size: 28px;">add</span>
+    </button>
+    <div id="mobile-nav-container"></div>
+    <div id="modal-container"></div>
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/dashboard.js"></script>
+</body>
+</html>

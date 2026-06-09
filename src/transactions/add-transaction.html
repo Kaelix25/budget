@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Transaction - Dr. Ian Finance Tracker</title>
+    <link rel="stylesheet" href="../assets/css/globals.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <style>
+        .type-toggle {
+            display: flex;
+            background: var(--bg-input);
+            border-radius: var(--radius-md);
+            padding: 4px;
+            gap: 4px;
+        }
+        .type-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: 'Geist', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        .type-btn.active {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+        .type-btn.income.active {
+            background: var(--success-light);
+            color: var(--success);
+        }
+        .type-btn.expense.active {
+            background: var(--error-light);
+            color: var(--error);
+        }
+    </style>
+</head>
+<body>
+    <div id="sidebar-container"></div>
+    <div class="main-content">
+        <div id="topbar-container"></div>
+        <div class="page-container animate-fade-in">
+            <div style="margin-bottom: 24px;">
+                <a href="transactions.html" class="btn-ghost" style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+                    <span class="material-symbols-outlined" style="font-size: 20px;">arrow_back</span>
+                    <span>Back to Transactions</span>
+                </a>
+                <h1 style="font-size: 28px; font-weight: 700; margin-bottom: 4px;">Add Transaction</h1>
+                <p style="color: var(--text-secondary);">Record a new income or expense</p>
+            </div>
+            <div class="glass-panel" style="padding: 32px; max-width: 600px;">
+                <form id="addTransactionForm" style="display: flex; flex-direction: column; gap: 24px;">
+                    <div>
+                        <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px;">Type</label>
+                        <div class="type-toggle">
+                            <button type="button" class="type-btn expense active" data-type="expense">Expense</button>
+                            <button type="button" class="type-btn income" data-type="income">Income</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px;">Title</label>
+                        <input type="text" class="input-field" id="transactionTitle" placeholder="e.g., Grocery Shopping" required>
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px;">Amount (₱)</label>
+                        <input type="number" class="input-field" id="transactionAmount" placeholder="0.00" min="0" step="0.01" required>
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px;">Category</label>
+                        <select class="input-field" id="transactionCategory" required>
+                            <option value="">Select a category</option>
+                            <option value="Food">Food</option>
+                            <option value="Transportation">Transportation</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Education">Education</option>
+                            <option value="Salary">Salary</option>
+                            <option value="Savings">Savings</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px;">Date</label>
+                        <input type="date" class="input-field" id="transactionDate" required>
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px;">Description (Optional)</label>
+                        <textarea class="input-field" id="transactionDescription" placeholder="Add notes about this transaction" rows="3"></textarea>
+                    </div>
+                    <div style="display: flex; gap: 12px; margin-top: 8px;">
+                        <button type="button" class="btn-secondary" style="flex: 1;" onclick="window.location.href='transactions.html'">Cancel</button>
+                        <button type="submit" class="btn-primary" style="flex: 1;">Add Transaction</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div id="mobile-nav-container"></div>
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/transactions.js"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preferences - Aura Finance</title>
+    <link rel="stylesheet" href="../assets/css/globals.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <style>
+        .settings-card {
+            padding: 28px;
+            margin-bottom: 20px;
+        }
+        .settings-section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .settings-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .settings-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all var(--transition-fast);
+        }
+        .settings-nav-link:hover {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+        .settings-nav-link.active {
+            background: var(--analytics-light);
+            color: var(--analytics);
+        }
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+        .setting-label h4 {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .setting-label p {
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+        .toggle-switch {
+            width: 48px;
+            height: 28px;
+            background: var(--text-muted);
+            border-radius: 14px;
+            position: relative;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        .toggle-switch.active {
+            background: var(--analytics);
+        }
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
+            transition: all var(--transition-fast);
+        }
+        .toggle-switch.active::after {
+            left: 23px;
+        }
+    </style>
+</head>
+<body>
+    <div id="sidebar-container"></div>
+    <div class="main-content">
+        <div id="topbar-container"></div>
+        <div class="page-container animate-fade-in">
+            <h1 style="font-size: 28px; font-weight: 700; margin-bottom: 24px;">Settings</h1>
+            <div style="display: grid; grid-template-columns: 260px 1fr; gap: 24px;">
+                <div class="glass-panel settings-card">
+                    <nav class="settings-nav">
+                        <a href="profile.html" class="settings-nav-link">
+                            <span class="material-symbols-outlined">person</span>
+                            Profile
+                        </a>
+                        <a href="preferences.html" class="settings-nav-link active">
+                            <span class="material-symbols-outlined">tune</span>
+                            Preferences
+                        </a>
+                        <a href="security.html" class="settings-nav-link">
+                            <span class="material-symbols-outlined">lock</span>
+                            Security
+                        </a>
+                    </nav>
+                </div>
+                <div>
+                    <div class="glass-panel settings-card">
+                        <h2 class="settings-section-title">Display</h2>
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <h4>Dark Mode</h4>
+                                <p>Always use dark theme</p>
+                            </div>
+                            <div class="toggle-switch active" id="darkModeToggle"></div>
+                        </div>
+                    </div>
+                    <div class="glass-panel settings-card">
+                        <h2 class="settings-section-title">Notifications</h2>
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <h4>Email Notifications</h4>
+                                <p>Receive email updates about your account</p>
+                            </div>
+                            <div class="toggle-switch active" id="emailNotifyToggle"></div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <h4>Budget Alerts</h4>
+                                <p>Get notified when you're close to budget limits</p>
+                            </div>
+                            <div class="toggle-switch active" id="budgetAlertToggle"></div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <h4>Weekly Summary</h4>
+                                <p>Receive weekly financial summary emails</p>
+                            </div>
+                            <div class="toggle-switch" id="weeklySummaryToggle"></div>
+                        </div>
+                    </div>
+                    <div class="glass-panel settings-card">
+                        <h2 class="settings-section-title">Currency & Format</h2>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div>
+                                <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; color: var(--text-secondary);">Currency</label>
+                                <select class="input-field">
+                                    <option>USD - US Dollar</option>
+                                    <option>EUR - Euro</option>
+                                    <option>GBP - British Pound</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; color: var(--text-secondary);">Language</label>
+                                <select class="input-field">
+                                    <option>English</option>
+                                    <option>Spanish</option>
+                                    <option>French</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="mobile-nav-container"></div>
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/app.js"></script>
+</body>
+</html>

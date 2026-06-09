@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budgets - Aura Finance</title>
+    <link rel="stylesheet" href="../assets/css/globals.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <style>
+        .budgets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div id="sidebar-container"></div>
+    <div class="main-content">
+        <div id="topbar-container"></div>
+        <div class="page-container animate-fade-in">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                <div>
+                    <h1 style="font-size: 28px; font-weight: 700; margin-bottom: 4px;">Budget Management</h1>
+                    <p style="color: var(--text-secondary);">Track and manage your spending limits</p>
+                </div>
+                <a href="create-budget.html" class="btn-primary" style="display: flex; align-items: center; gap: 8px;">
+                    <span class="material-symbols-outlined" style="font-size: 20px;">add</span>
+                    <span>New Budget</span>
+                </a>
+            </div>
+            <div class="budgets-grid" id="budgetsContainer">
+                <!-- Budget cards will be loaded here -->
+            </div>
+        </div>
+    </div>
+    <button class="fab" id="quickAddFab">
+        <span class="material-symbols-outlined" style="font-size: 28px;">add</span>
+    </button>
+    <div id="mobile-nav-container"></div>
+    <div id="modal-container"></div>
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/budget.js"></script>
+</body>
+</html>

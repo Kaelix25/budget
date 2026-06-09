@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Aura Finance</title>
+    <link rel="stylesheet" href="../assets/css/globals.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+        .stat-card-large {
+            grid-column: span 2;
+        }
+        @media (max-width: 1024px) {
+            .reports-grid {
+                grid-template-columns: 1fr;
+            }
+            .stat-card-large {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="sidebar-container"></div>
+    <div class="main-content">
+        <div id="topbar-container"></div>
+        <div class="page-container animate-fade-in">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
+                <div>
+                    <h1 style="font-size: 28px; font-weight: 700; margin-bottom: 4px;">Monthly Reports</h1>
+                    <p style="color: var(--text-secondary);">Analyze your spending and income patterns</p>
+                </div>
+                <div style="display: flex; gap: 12px;">
+                    <button class="btn-secondary" id="exportBtn">
+                        <span class="material-symbols-outlined" style="font-size: 18px; margin-right: 6px;">download</span>
+                        Export
+                    </button>
+                </div>
+            </div>
+            <div class="reports-grid">
+                <div class="glass-panel widget">
+                    <div class="widget-header">
+                        <h3 class="widget-title">Income vs Expenses</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="incomeExpenseChart"></canvas>
+                    </div>
+                </div>
+                <div class="glass-panel widget">
+                    <div class="widget-header">
+                        <h3 class="widget-title">Spending by Category</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="categoryPieChart"></canvas>
+                    </div>
+                </div>
+                <div class="glass-panel widget stat-card-large">
+                    <div class="widget-header">
+                        <h3 class="widget-title">Spending Trends</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="spendingTrendChart"></canvas>
+                    </div>
+                </div>
+                <div class="glass-panel widget">
+                    <div class="widget-header">
+                        <h3 class="widget-title">Top Spending Categories</h3>
+                    </div>
+                    <div id="topCategories">
+                        <!-- Categories will be loaded here -->
+                    </div>
+                </div>
+                <div class="glass-panel widget">
+                    <div class="widget-header">
+                        <h3 class="widget-title">Monthly Summary</h3>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 16px;">
+                        <div style="display: flex; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--border-color);">
+                            <span style="color: var(--text-secondary);">Total Income</span>
+                            <span style="color: var(--success); font-weight: 700; font-size: 18px;">+$9,700.00</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--border-color);">
+                            <span style="color: var(--text-secondary);">Total Expenses</span>
+                            <span style="color: var(--error); font-weight: 700; font-size: 18px;">-$3,249.50</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: var(--text-secondary);">Net Savings</span>
+                            <span style="color: var(--analytics); font-weight: 700; font-size: 18px;">+$6,450.50</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="mobile-nav-container"></div>
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/analytics.js"></script>
+</body>
+</html>

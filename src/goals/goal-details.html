@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goal Details - Aura Finance</title>
+    <link rel="stylesheet" href="../assets/css/globals.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="sidebar-container"></div>
+    <div class="main-content">
+        <div id="topbar-container"></div>
+        <div class="page-container animate-fade-in">
+            <div style="margin-bottom: 24px;">
+                <a href="goals.html" class="btn-ghost" style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+                    <span class="material-symbols-outlined" style="font-size: 20px;">arrow_back</span>
+                    <span>Back to Goals</span>
+                </a>
+            </div>
+            <div class="glass-panel" style="padding: 32px; max-width: 700px;">
+                <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
+                    <div id="goalDetailIcon" style="width: 64px; height: 64px; border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;"></div>
+                    <div>
+                        <h1 id="goalDetailTitle" style="font-size: 24px; font-weight: 700;"></h1>
+                        <p id="goalDetailDeadline" style="color: var(--text-secondary);"></p>
+                    </div>
+                </div>
+                <div style="margin-bottom: 24px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                        <span id="goalDetailCurrent" style="font-size: 28px; font-weight: 800;"></span>
+                        <span id="goalDetailTarget" style="font-size: 18px; color: var(--text-secondary);"></span>
+                    </div>
+                    <div style="background: var(--bg-input); height: 16px; border-radius: var(--radius-full); overflow: hidden;">
+                        <div id="goalDetailProgress" style="height: 100%; border-radius: var(--radius-full); transition: width 0.5s ease;"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 8px; color: var(--text-secondary); font-size: 14px;">
+                        <span id="goalDetailPercent"></span>
+                        <span id="goalDetailEstimate"></span>
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px;">
+                    <div style="background: var(--bg-input); border-radius: var(--radius-md); padding: 16px; text-align: center;">
+                        <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 4px;">Monthly Savings</div>
+                        <div id="goalDetailMonthly" style="font-size: 20px; font-weight: 700;"></div>
+                    </div>
+                    <div style="background: var(--bg-input); border-radius: var(--radius-md); padding: 16px; text-align: center;">
+                        <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 4px;">Remaining</div>
+                        <div id="goalDetailRemaining" style="font-size: 20px; font-weight: 700;"></div>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 12px;">
+                    <button class="btn-primary" style="flex: 1;" id="addFundsBtn">
+                        <span class="material-symbols-outlined" style="font-size: 18px; margin-right: 6px;">add</span>
+                        Add Funds
+                    </button>
+                    <button class="btn-secondary" id="editGoalBtn">
+                        <span class="material-symbols-outlined" style="font-size: 18px; margin-right: 6px;">edit</span>
+                        Edit
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="mobile-nav-container"></div>
+    <div id="modal-container"></div>
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/goals.js"></script>
+</body>
+</html>

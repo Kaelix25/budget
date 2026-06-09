@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security - Aura Finance</title>
+    <link rel="stylesheet" href="../assets/css/globals.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <style>
+        .settings-card {
+            padding: 28px;
+            margin-bottom: 20px;
+        }
+        .settings-section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .settings-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .settings-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all var(--transition-fast);
+        }
+        .settings-nav-link:hover {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+        .settings-nav-link.active {
+            background: var(--analytics-light);
+            color: var(--analytics);
+        }
+        .security-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .security-item:last-child {
+            border-bottom: none;
+        }
+        .security-info h4 {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .security-info p {
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div id="sidebar-container"></div>
+    <div class="main-content">
+        <div id="topbar-container"></div>
+        <div class="page-container animate-fade-in">
+            <h1 style="font-size: 28px; font-weight: 700; margin-bottom: 24px;">Settings</h1>
+            <div style="display: grid; grid-template-columns: 260px 1fr; gap: 24px;">
+                <div class="glass-panel settings-card">
+                    <nav class="settings-nav">
+                        <a href="profile.html" class="settings-nav-link">
+                            <span class="material-symbols-outlined">person</span>
+                            Profile
+                        </a>
+                        <a href="preferences.html" class="settings-nav-link">
+                            <span class="material-symbols-outlined">tune</span>
+                            Preferences
+                        </a>
+                        <a href="security.html" class="settings-nav-link active">
+                            <span class="material-symbols-outlined">lock</span>
+                            Security
+                        </a>
+                    </nav>
+                </div>
+                <div>
+                    <div class="glass-panel settings-card">
+                        <h2 class="settings-section-title">Password</h2>
+                        <form id="passwordForm" style="display: flex; flex-direction: column; gap: 16px;">
+                            <div>
+                                <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; color: var(--text-secondary);">Current Password</label>
+                                <input type="password" class="input-field" placeholder="••••••••" required>
+                            </div>
+                            <div>
+                                <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; color: var(--text-secondary);">New Password</label>
+                                <input type="password" class="input-field" placeholder="••••••••" required>
+                            </div>
+                            <div>
+                                <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; color: var(--text-secondary);">Confirm New Password</label>
+                                <input type="password" class="input-field" placeholder="••••••••" required>
+                            </div>
+                            <div style="display: flex; justify-content: flex-end; margin-top: 8px;">
+                                <button type="submit" class="btn-primary">Update Password</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="glass-panel settings-card">
+                        <h2 class="settings-section-title">Two-Factor Authentication</h2>
+                        <div class="security-item">
+                            <div class="security-info">
+                                <h4>Two-Factor Authentication</h4>
+                                <p>Add an extra layer of security to your account</p>
+                            </div>
+                            <button class="btn-secondary">Enable</button>
+                        </div>
+                    </div>
+                    <div class="glass-panel settings-card">
+                        <h2 class="settings-section-title">Sessions</h2>
+                        <div class="security-item">
+                            <div class="security-info">
+                                <h4>Active Sessions</h4>
+                                <p>Manage devices logged into your account</p>
+                            </div>
+                            <button class="btn-secondary">View All</button>
+                        </div>
+                    </div>
+                    <div class="glass-panel settings-card" style="border-color: var(--error-light);">
+                        <h2 class="settings-section-title" style="color: var(--error);">Danger Zone</h2>
+                        <div class="security-item">
+                            <div class="security-info">
+                                <h4>Delete Account</h4>
+                                <p>Permanently delete your account and all data</p>
+                            </div>
+                            <button class="btn-secondary" style="color: var(--error); border-color: var(--error-light);">Delete Account</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="mobile-nav-container"></div>
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/app.js"></script>
+</body>
+</html>

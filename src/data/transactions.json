@@ -1,0 +1,74 @@
+[
+    {
+        "id": 1,
+        "title": "Monthly Salary",
+        "category": "Salary",
+        "type": "income",
+        "amount": 8500.00,
+        "date": "2026-06-01",
+        "description": "Monthly salary deposit"
+    },
+    {
+        "id": 2,
+        "title": "Grocery Store",
+        "category": "Food",
+        "type": "expense",
+        "amount": 245.50,
+        "date": "2026-06-08",
+        "description": "Weekly groceries"
+    },
+    {
+        "id": 3,
+        "title": "Electric Bill",
+        "category": "Bills",
+        "type": "expense",
+        "amount": 120.00,
+        "date": "2026-06-07",
+        "description": "Monthly electricity bill"
+    },
+    {
+        "id": 4,
+        "title": "Netflix",
+        "category": "Entertainment",
+        "type": "expense",
+        "amount": 15.99,
+        "date": "2026-06-05",
+        "description": "Monthly subscription"
+    },
+    {
+        "id": 5,
+        "title": "Freelance Project",
+        "category": "Income",
+        "type": "income",
+        "amount": 1200.00,
+        "date": "2026-06-04",
+        "description": "Web development project"
+    },
+    {
+        "id": 6,
+        "title": "Gas Station",
+        "category": "Transportation",
+        "type": "expense",
+        "amount": 65.00,
+        "date": "2026-06-03",
+        "description": "Fuel refill"
+    },
+    {
+        "id": 7,
+        "title": "Coffee Shop",
+        "category": "Food",
+        "type": "expense",
+        "amount": 8.50,
+        "date": "2026-06-09",
+        "description": "Morning coffee"
+    },
+    {
+        "id": 8,
+        "title": "Online Course",
+        "category": "Education",
+        "type": "expense",
+        "amount": 99.00,
+        "date": "2026-06-02",
+        "description": "JavaScript advanced course"
+    }
+]

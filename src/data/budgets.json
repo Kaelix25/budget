@@ -1,0 +1,50 @@
+[
+    {
+        "id": 1,
+        "category": "Food",
+        "limit": 800.00,
+        "spent": 450.00,
+        "color": "#3B82F6",
+        "icon": "restaurant"
+    },
+    {
+        "id": 2,
+        "category": "Transportation",
+        "limit": 300.00,
+        "spent": 180.00,
+        "color": "#22C55E",
+        "icon": "directions_car"
+    },
+    {
+        "id": 3,
+        "category": "Bills",
+        "limit": 1500.00,
+        "spent": 1120.00,
+        "color": "#F59E0B",
+        "icon": "receipt_long"
+    },
+    {
+        "id": 4,
+        "category": "Entertainment",
+        "limit": 200.00,
+        "spent": 85.00,
+        "color": "#8B5CF6",
+        "icon": "movie"
+    },
+    {
+        "id": 5,
+        "category": "Education",
+        "limit": 150.00,
+        "spent": 99.00,
+        "color": "#EC4899",
+        "icon": "school"
+    },
+    {
+        "id": 6,
+        "category": "Savings",
+        "limit": 2000.00,
+        "spent": 0.00,
+        "color": "#06B6D4",
+        "icon": "savings"
+    }
+]

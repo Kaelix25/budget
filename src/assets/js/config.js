@@ -1,0 +1,4 @@
+// Supabase Configuration
+const SUPABASE_URL = 'https://imdbdkjoyusfzjqioglo.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImltZGJka2pveXVzZnpqcWlvZ2xvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA5OTA2MzQsImV4cCI6MjA5NjU2NjYzNH0.2oqZ0UWSdWtEgpg90VNLqtC0_O0JV_hJFAhU_UmhzrU';
+
